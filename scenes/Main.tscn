@@ -1,8 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://dmcrvpgwkmc4"]
+[gd_scene load_steps=3 format=3 uid="uid://dmcrvpgwkmc4"]
 
-[ext_resource type="Script" uid="uid://bxr05vwi5p2ud" path="res://scripts/main.gd" id="1_0bbpv"]
 [ext_resource type="PackedScene" uid="uid://s1f44jpuo3l3" path="res://scenes/Player.tscn" id="1_elqb8"]
-[ext_resource type="PackedScene" uid="uid://diip8mncfsbtq" path="res://scenes/Mob.tscn" id="2_rarhs"]
 
 [sub_resource type="Curve2D" id="Curve2D_qnwvq"]
 _data = {
@@ -11,8 +9,6 @@ _data = {
 point_count = 4
 
 [node name="Main" type="Node2D"]
-script = ExtResource("1_0bbpv")
-mob_scene = ExtResource("2_rarhs")
 
 [node name="Player" parent="." instance=ExtResource("1_elqb8")]
 
