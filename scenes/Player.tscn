@@ -36,7 +36,6 @@ radius = 24.0
 height = 64.0
 
 [node name="Player" type="Area2D"]
-position = Vector2(0, 2)
 script = ExtResource("1_qu4a1")
 metadata/_edit_group_ = true
 
