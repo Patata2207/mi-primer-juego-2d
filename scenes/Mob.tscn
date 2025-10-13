@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://diip8mncfsbtq"]
+[gd_scene load_steps=10 format=3 uid="uid://diip8mncfsbtq"]
 
 [ext_resource type="Script" uid="uid://c4lna3ikcgofn" path="res://scripts/mob.gd" id="1_e5eql"]
 [ext_resource type="Texture2D" uid="uid://bkyr2vhbydted" path="res://assets/art/enemyFlyingAlt_1.png" id="2_l00qg"]
@@ -44,9 +44,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e5eql"]
+size = Vector2(102, 128)
+
 [node name="Mob" type="RigidBody2D"]
-process_mode = 4
-position = Vector2(227, 306)
 collision_mask = 0
 script = ExtResource("1_e5eql")
 metadata/_edit_group_ = true
@@ -57,5 +58,7 @@ animation = &"fly"
 frame_progress = 0.013795848
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, -5)
+shape = SubResource("RectangleShape2D_e5eql")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
