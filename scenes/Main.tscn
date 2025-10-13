@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://dmcrvpgwkmc4"]
+[gd_scene load_steps=7 format=3 uid="uid://dmcrvpgwkmc4"]
 
 [ext_resource type="Script" uid="uid://bxr05vwi5p2ud" path="res://scripts/main.gd" id="1_0bbpv"]
 [ext_resource type="PackedScene" uid="uid://s1f44jpuo3l3" path="res://scenes/Player.tscn" id="1_elqb8"]
 [ext_resource type="PackedScene" uid="uid://diip8mncfsbtq" path="res://scenes/Mob.tscn" id="2_rarhs"]
+[ext_resource type="FontFile" uid="uid://chiivguyj5h0w" path="res://ui/Xolonium-Regular.ttf" id="4_rarhs"]
+[ext_resource type="Script" uid="uid://cpjfiwpnhyhio" path="res://scripts/hud.gd" id="4_vcsgt"]
 
 [sub_resource type="Curve2D" id="Curve2D_qnwvq"]
 _data = {
@@ -33,7 +35,56 @@ curve = SubResource("Curve2D_qnwvq")
 position = Vector2(0, -2)
 rotation = 0.004175341
 
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_vcsgt")
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("4_rarhs")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Message" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -135.0
+offset_right = 240.0
+offset_bottom = 135.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "Dodge the Creeps!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 580.0
+offset_right = 100.0
+offset_bottom = 680.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "Start"
+
+[node name="MessageTimer" type="Timer" parent="HUD"]
+wait_time = 2.0
+one_shot = true
+
 [connection signal="hit" from="Player" to="." method="_on_player_hit"]
 [connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
 [connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
 [connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="new_game"]
+[connection signal="pressed" from="HUD/StartButton" to="HUD" method="_on_start_button_pressed"]
+[connection signal="timeout" from="HUD/MessageTimer" to="HUD" method="_on_message_timer_timeout"]
