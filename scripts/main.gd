@@ -13,7 +13,8 @@ func new_game():
 	$Player.start($StartPosition.position)
 	$StartTimer.start()
 
-
+func on_player_hit() -> void:
+	pass
 
 func _on_mob_timer_timeout():
 	# Create a new instance of the Mob scene.
