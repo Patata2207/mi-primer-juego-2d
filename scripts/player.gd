@@ -4,18 +4,21 @@ signal hit
 @export var speed = 400
 var screen_size
 
-
 func start(pos):
 	position = pos
 	show()
 	$CollisionShape2D.disabled = false
+
+func die():
+	hide()
+	$CollisionShape2D.set_deferred("disabled", true)
 
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	hide()
 
 func _process(delta):
-	var velocity = Vector2.ZERO # The player's movement vector.
+	var velocity = Vector2.ZERO
 	if Input.is_action_pressed("move_right"):
 		velocity.x += 1
 	if Input.is_action_pressed("move_left"):
@@ -38,13 +41,11 @@ func _process(delta):
 	elif velocity.y != 0:
 		$AnimatedSprite2D.animation = "up"
 		$AnimatedSprite2D.flip_v = velocity.y > 0
-	
 		
 	position += velocity * delta
 	position = position.clamp(Vector2.ZERO, screen_size)
 
-
 func _on_body_entered(_body: Node2D) -> void:
 	hide()
 	hit.emit()
-	$CollisionShape2D.set_deferred("disabled",true)
+	$CollisionShape2D.set_deferred("disabled", true)

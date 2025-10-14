@@ -47,8 +47,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e5eql"]
-radius = 27.0
-height = 54.0
+radius = 24.0
+height = 48.0
 
 [node name="Mob" type="RigidBody2D"]
 collision_mask = 0
