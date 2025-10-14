@@ -3,8 +3,8 @@ extends Node2D
 @export var mob_scene: PackedScene 
 var score
 
-func _ready():
-	new_game()
+
+	
 
 func game_over():
 	$ScoreTimer.stop()
@@ -45,6 +45,8 @@ func _on_mob_timer_timeout():
 
 func _on_score_timer_timeout() -> void:
 	score +=1
+	$HUD.update_score(score)
+	$HUD.show_message("Get Ready")
 
 func _on_start_timer_timeout() -> void:
 	$MobTimer.start()

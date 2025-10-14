@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://diip8mncfsbtq"]
+[gd_scene load_steps=11 format=3 uid="uid://diip8mncfsbtq"]
 
 [ext_resource type="Script" uid="uid://c4lna3ikcgofn" path="res://scripts/mob.gd" id="1_e5eql"]
 [ext_resource type="Texture2D" uid="uid://bkyr2vhbydted" path="res://assets/art/enemyFlyingAlt_1.png" id="2_l00qg"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://bbn425jim4ecq" path="res://assets/art/enemySwimming_2.png" id="5_uoj7a"]
 [ext_resource type="Texture2D" uid="uid://d0ngtqnrp1buc" path="res://assets/art/enemyWalking_1.png" id="6_tbe8m"]
 [ext_resource type="Texture2D" uid="uid://byyrfp0ge2uvs" path="res://assets/art/enemyWalking_2.png" id="7_xhrtx"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_e5eql"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0uf52"]
 animations = [{
@@ -44,21 +46,24 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e5eql"]
-size = Vector2(102, 128)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e5eql"]
+radius = 27.0
+height = 54.0
 
 [node name="Mob" type="RigidBody2D"]
 collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_e5eql")
+gravity_scale = 0.0
 script = ExtResource("1_e5eql")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_0uf52")
 animation = &"fly"
 frame_progress = 0.013795848
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(4, -5)
-shape = SubResource("RectangleShape2D_e5eql")
+shape = SubResource("CapsuleShape2D_e5eql")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
