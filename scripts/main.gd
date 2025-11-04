@@ -11,6 +11,8 @@ func game_over() -> void:
 
 	$ScoreTimer.stop()
 	$MobTimer.stop()
+	$Music.stop()
+	$DeathSound.play()
 	
 
 	if $Player.has_method("die"):
@@ -36,6 +38,7 @@ func new_game() -> void:
 	
 
 	$StartTimer.start()
+	$Music.play()
 
 func _on_mob_timer_timeout() -> void:
 	var mob = mob_scene.instantiate()

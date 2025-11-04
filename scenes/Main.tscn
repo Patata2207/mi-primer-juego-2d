@@ -1,10 +1,12 @@
-[gd_scene load_steps=7 format=3 uid="uid://dmcrvpgwkmc4"]
+[gd_scene load_steps=9 format=3 uid="uid://dmcrvpgwkmc4"]
 
 [ext_resource type="Script" uid="uid://bxr05vwi5p2ud" path="res://scripts/main.gd" id="1_0bbpv"]
 [ext_resource type="PackedScene" uid="uid://s1f44jpuo3l3" path="res://scenes/Player.tscn" id="1_elqb8"]
 [ext_resource type="PackedScene" uid="uid://diip8mncfsbtq" path="res://scenes/Mob.tscn" id="2_rarhs"]
 [ext_resource type="FontFile" uid="uid://chiivguyj5h0w" path="res://ui/Xolonium-Regular.ttf" id="4_rarhs"]
 [ext_resource type="Script" uid="uid://cpjfiwpnhyhio" path="res://scripts/hud.gd" id="4_vcsgt"]
+[ext_resource type="AudioStream" uid="uid://13v4xpixw54r" path="res://assets/music/House In a Forest Loop.ogg" id="6_nxtc6"]
+[ext_resource type="AudioStream" uid="uid://cslmvbhvjjkr0" path="res://assets/sfx/gameover.wav" id="7_jlsqs"]
 
 [sub_resource type="Curve2D" id="Curve2D_qnwvq"]
 _data = {
@@ -80,6 +82,21 @@ text = "Start"
 [node name="MessageTimer" type="Timer" parent="HUD"]
 wait_time = 2.0
 one_shot = true
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_nxtc6")
+autoplay = true
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_jlsqs")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.77282774, 0.24455029, 0, 1)
 
 [connection signal="hit" from="Player" to="." method="_on_player_hit"]
 [connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
